@@ -57,11 +57,26 @@ return {
    },
 
    -- Mouse bindings
+   -- Ctrl-click opens a link. tmux turns on mouse reporting, and without the
+   -- mouse_reporting copies WezTerm hands a Ctrl-click to tmux instead of opening it.
+   -- The Down binding eats the press, so tmux never sees half a click.
    mouse_bindings = {
       {
          event = { Up = { streak = 1, button = 'Left' } },
          mods = 'CTRL',
          action = wezterm.action.OpenLinkAtMouseCursor,
+      },
+      {
+         event = { Down = { streak = 1, button = 'Left' } },
+         mods = 'CTRL',
+         action = wezterm.action.Nop,
+         mouse_reporting = true,
+      },
+      {
+         event = { Up = { streak = 1, button = 'Left' } },
+         mods = 'CTRL',
+         action = wezterm.action.OpenLinkAtMouseCursor,
+         mouse_reporting = true,
       },
    },
 
